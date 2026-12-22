@@ -1,5 +1,6 @@
+
 {
-  "name": "Sagar Software",
+  "name": "Sagar Accounting Software",
   "short_name": "Sagar",
   "start_url": ".",
   "scope": ".",
@@ -8,9 +9,9 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "icon-512.png",
+      "src": "IMG-20261222-WA9450.jpg",
       "sizes": "512x512",
-      "type": "image/png",
+      "type": "image/jpeg",
       "purpose": "any"
     }
   ]
