@@ -1,7 +1,7 @@
 
 {
-  "name": "Sagar Accounting Software",
-  "short_name": "Sagar",
+  "name": "Sagar School Management System",
+  "short_name": "School Management",
   "start_url": ".",
   "scope": ".",
   "display": "standalone",
@@ -9,9 +9,9 @@
   "theme_color": "#0f172a",
   "icons": [
     {
-      "src": "IMG-20261222-WA9450.jpg",
+      "src": "IMG-20261222-WA0114.webp",
       "sizes": "512x512",
-      "type": "image/jpeg",
+      "type": "image/webp",
       "purpose": "any"
     }
   ]
