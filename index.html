@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sagar Software</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0f172a">
+<link rel="icon" href="icon-512.png">
+<style>
+html,body{margin:0;padding:0;height:100%;background:#0f172a;font-family:Arial,sans-serif}
+iframe{border:0;width:100%;height:100%;display:block}
+#installBtn{position:fixed;right:14px;bottom:14px;z-index:99;background:#f59e0b;color:#111;border:0;border-radius:30px;padding:13px 20px;font-weight:800;font-size:16px;box-shadow:0 4px 14px rgba(0,0,0,.4);display:none}
+#iosHelp{position:fixed;left:12px;right:12px;bottom:14px;z-index:99;background:#fff;color:#111;border-radius:14px;padding:14px;font-size:15px;display:none;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+</style>
+</head>
+<body>
+<iframe src="https://script.google.com/macros/s/AKfycbyCKP-5kLA7m2gDz1UL6ZbBJgQm-UkuUsse4diMnzVEYfuKxyLyoF1PMZdA15SYFrvA/exec" allow="camera;microphone"></iframe>
+<button id="installBtn">Install App</button>
+<div id="iosHelp"><b>Install karne ke liye:</b><br>Neeche <b>Share</b> button dabao, phir <b>Add to Home Screen</b> dabao.</div>
+<script>
+if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js');}
+var deferredPrompt=null;
+window.addEventListener('beforeinstallprompt',function(e){
+e.preventDefault();deferredPrompt=e;
+document.getElementById('installBtn').style.display='block';
+});
+document.getElementById('installBtn').addEventListener('click',function(){
+if(!deferredPrompt)return;
+deferredPrompt.prompt();
+deferredPrompt.userChoice.then(function(){deferredPrompt=null;document.getElementById('installBtn').style.display='none';});
+});
+var isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent);
+var isStandalone=window.matchMedia('(display-mode: standalone)').matches||window.navigator.standalone;
+if(isIOS&&!isStandalone){document.getElementById('iosHelp').style.display='block';}
+</script>
+</body>
+</html>
